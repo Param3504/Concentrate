@@ -22,7 +22,7 @@ Stopping the session closes the interface and restores normal access.
 
 ## Status
 
-Early stage. Scaffolding and the focus service come first, then the app picker, then measured ping and jitter before and after a session.
+Early stage. The focus VPN service, the app picker, and the start and stop controls are in place. Next up is measuring ping and jitter before and after a session.
 
 ## Build
 
