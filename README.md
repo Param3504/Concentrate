@@ -28,7 +28,7 @@ Early stage. The focus VPN service, the app picker, and the start and stop contr
 
 [![Build](https://github.com/Param3504/Concentrate/actions/workflows/build.yml/badge.svg)](https://github.com/Param3504/Concentrate/actions/workflows/build.yml)
 
-Every push and pull request builds a debug APK on GitHub Actions. Download it from the workflow run's artifacts.
+Every push to `main` and every pull request builds a debug APK on GitHub Actions. Download it from the workflow run's artifacts.
 
 Open the project in Android Studio (Hedgehog or newer), let Gradle sync, and run on a device with Android 8.0 (API 26) or newer.
 
