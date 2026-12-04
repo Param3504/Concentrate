@@ -39,6 +39,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -74,7 +75,11 @@ private fun ConcentrateScreen() {
 
     Surface(modifier = Modifier.fillMaxSize()) {
         Column(modifier = Modifier.fillMaxSize().padding(20.dp)) {
-            Text(text = "Concentrate", style = MaterialTheme.typography.headlineMedium)
+            Text(
+                text = "Concentrate",
+                style = MaterialTheme.typography.headlineMedium,
+                modifier = Modifier.semantics { heading() }
+            )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
                 text = if (running) {
@@ -111,7 +116,11 @@ private fun ConcentrateScreen() {
             }
 
             Spacer(modifier = Modifier.height(20.dp))
-            Text(text = "Keep online", style = MaterialTheme.typography.titleMedium)
+            Text(
+                text = "Keep online",
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.semantics { heading() }
+            )
             Spacer(modifier = Modifier.height(8.dp))
 
             LazyColumn(modifier = Modifier.fillMaxSize()) {
