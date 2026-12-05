@@ -31,7 +31,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -43,6 +43,8 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 class MainActivity : ComponentActivity() {
 
@@ -62,7 +64,9 @@ private data class InternetApp(val label: String, val packageName: String)
 private fun ConcentrateScreen() {
     val context = LocalContext.current
     val running by FocusVpnService.running.collectAsState()
-    val apps = remember { loadInternetApps(context) }
+    val apps by produceState(initialValue = emptyList<InternetApp>(), context) {
+        value = withContext(Dispatchers.IO) { loadInternetApps(context) }
+    }
     var keepOnline by rememberSaveable { mutableStateOf(setOf<String>()) }
 
     val permissionLauncher = rememberLauncherForActivityResult(
