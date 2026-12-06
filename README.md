@@ -32,6 +32,8 @@ Every push to `main` and every pull request builds a debug APK on GitHub Actions
 
 Open the project in Android Studio (Hedgehog or newer), let Gradle sync, and run on a device with Android 8.0 (API 26) or newer.
 
+To build from the command line, use JDK 17 and Gradle 8.9, the same versions CI uses. The project has no Gradle wrapper, so run `gradle assembleDebug` from the repository root. The APK is written to `app/build/outputs/apk/debug/`.
+
 ## Permissions
 
 - `INTERNET` is required to route traffic through the focus VPN.
