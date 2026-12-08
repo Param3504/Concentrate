@@ -24,6 +24,12 @@ Stopping the session closes the interface and restores normal access.
 
 Early stage. The focus VPN service, the app picker, and the start and stop controls are in place. Next up is measuring ping and jitter before and after a session.
 
+## Project layout
+
+- `app/src/main/java/com/param/concentrate/MainActivity.kt`: the Compose screen with the start and stop controls and the app picker.
+- `app/src/main/java/com/param/concentrate/FocusVpnService.kt`: the `VpnService` that builds the tunnel, excludes the kept-online apps, and drops all other traffic.
+- `app/src/main/AndroidManifest.xml`: permissions and the VPN service declaration.
+
 ## Build
 
 [![Build](https://github.com/Param3504/Concentrate/actions/workflows/build.yml/badge.svg)](https://github.com/Param3504/Concentrate/actions/workflows/build.yml)
