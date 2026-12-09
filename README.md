@@ -29,6 +29,8 @@ Early stage. The focus VPN service, the app picker, and the start and stop contr
 - `app/src/main/java/com/param/concentrate/MainActivity.kt`: the Compose screen with the start and stop controls and the app picker.
 - `app/src/main/java/com/param/concentrate/FocusVpnService.kt`: the `VpnService` that builds the tunnel, excludes the kept-online apps, and drops all other traffic.
 - `app/src/main/AndroidManifest.xml`: permissions and the VPN service declaration.
+- `app/src/main/res/values/strings.xml`: user-visible strings, such as the app name.
+- `app/build.gradle.kts`: SDK levels, Java and Kotlin targets, and dependencies.
 
 ## Build
 
