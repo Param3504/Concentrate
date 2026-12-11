@@ -31,6 +31,8 @@ Early stage. The focus VPN service, the app picker, and the start and stop contr
 - `app/src/main/AndroidManifest.xml`: permissions and the VPN service declaration.
 - `app/src/main/res/values/strings.xml`: user-visible strings, such as the app name.
 - `app/build.gradle.kts`: SDK levels, Java and Kotlin targets, and dependencies.
+- `build.gradle.kts`, `settings.gradle.kts`: root plugin versions and the repositories Gradle uses.
+- `gradle.properties`: JVM memory and AndroidX settings.
 - `.github/workflows/build.yml`: the CI job that builds the debug APK on every push to `main` and every pull request.
 
 ## Build
