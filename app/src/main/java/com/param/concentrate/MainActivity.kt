@@ -37,6 +37,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
@@ -80,16 +81,16 @@ private fun ConcentrateScreen() {
     Surface(modifier = Modifier.fillMaxSize()) {
         Column(modifier = Modifier.fillMaxSize().padding(20.dp)) {
             Text(
-                text = "Concentrate",
+                text = stringResource(R.string.app_name),
                 style = MaterialTheme.typography.headlineMedium,
                 modifier = Modifier.semantics { heading() }
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
                 text = if (running) {
-                    "Focus is on. Apps you didn't keep online are blocked."
+                    stringResource(R.string.focus_on_status)
                 } else {
-                    "Focus is off. Pick the apps that should stay online."
+                    stringResource(R.string.focus_off_status)
                 },
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
@@ -101,7 +102,7 @@ private fun ConcentrateScreen() {
                     onClick = { stopFocus(context) },
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text("Stop focus")
+                    Text(stringResource(R.string.stop_focus))
                 }
             } else {
                 Button(
@@ -115,13 +116,13 @@ private fun ConcentrateScreen() {
                     },
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text("Start focus")
+                    Text(stringResource(R.string.start_focus))
                 }
             }
 
             Spacer(modifier = Modifier.height(20.dp))
             Text(
-                text = "Keep online",
+                text = stringResource(R.string.keep_online),
                 style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.semantics { heading() }
             )
