@@ -4,8 +4,10 @@ import android.Manifest
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
 import android.net.VpnService
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -176,7 +178,7 @@ private fun stopFocus(context: Context) {
 
 private fun loadInternetApps(context: Context): List<InternetApp> {
     val pm = context.packageManager
-    return pm.getInstalledPackages(PackageManager.GET_PERMISSIONS)
+    return installedPackages(pm)
         .asSequence()
         .filter { it.packageName != context.packageName }
         .filter { it.requestedPermissions?.contains(Manifest.permission.INTERNET) == true }
@@ -186,4 +188,15 @@ private fun loadInternetApps(context: Context): List<InternetApp> {
         }
         .sortedBy { it.label.lowercase() }
         .toList()
+}
+
+private fun installedPackages(pm: PackageManager): List<PackageInfo> {
+    return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        pm.getInstalledPackages(
+            PackageManager.PackageInfoFlags.of(PackageManager.GET_PERMISSIONS.toLong())
+        )
+    } else {
+        @Suppress("DEPRECATION")
+        pm.getInstalledPackages(PackageManager.GET_PERMISSIONS)
+    }
 }
