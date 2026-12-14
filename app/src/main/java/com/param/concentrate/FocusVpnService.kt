@@ -47,9 +47,9 @@ class FocusVpnService : VpnService() {
         val builder = Builder()
             .setSession(getString(R.string.app_name))
             .addAddress(IPV4_ADDRESS, 32)
-            .addRoute("0.0.0.0", 0)
+            .addRoute(IPV4_ROUTE, 0)
             .addAddress(IPV6_ADDRESS, 128)
-            .addRoute("::", 0)
+            .addRoute(IPV6_ROUTE, 0)
             .setBlocking(true)
 
         (keepOnline + packageName).distinct().forEach { pkg ->
@@ -89,6 +89,8 @@ class FocusVpnService : VpnService() {
 
         private const val IPV4_ADDRESS = "10.111.0.1"
         private const val IPV6_ADDRESS = "fd11:111::1"
+        private const val IPV4_ROUTE = "0.0.0.0"
+        private const val IPV6_ROUTE = "::"
         private const val MAX_PACKET_SIZE = 32767
 
         private val _running = MutableStateFlow(false)
