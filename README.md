@@ -33,6 +33,7 @@ Early stage. The focus VPN service, the app picker, and the start and stop contr
 - `app/build.gradle.kts`: SDK levels, Java and Kotlin targets, and dependencies.
 - `build.gradle.kts`, `settings.gradle.kts`: root plugin versions and the repositories Gradle uses.
 - `gradle.properties`: JVM memory and AndroidX settings.
+- `.gitignore`: build outputs, IDE files, and signing keys that stay out of the repository.
 - `.github/workflows/build.yml`: the CI job that builds the debug APK on every push to `main` and every pull request.
 
 ## Build
