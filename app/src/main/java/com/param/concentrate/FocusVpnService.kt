@@ -67,8 +67,7 @@ class FocusVpnService : VpnService() {
             val input = FileInputStream(descriptor.fileDescriptor)
             val buffer = ByteArray(MAX_PACKET_SIZE)
             try {
-                while (true) {
-                    if (input.read(buffer) < 0) break
+                while (input.read(buffer) >= 0) {
                 }
             } catch (_: IOException) {
             }
