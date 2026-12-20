@@ -130,7 +130,7 @@ private fun ConcentrateScreen() {
             )
             Spacer(modifier = Modifier.height(8.dp))
 
-            LazyColumn(modifier = Modifier.fillMaxSize()) {
+            LazyColumn(modifier = Modifier.weight(1f)) {
                 items(apps, key = { it.packageName }) { app ->
                     val checked = app.packageName in keepOnline
                     Row(
