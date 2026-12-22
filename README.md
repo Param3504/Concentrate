@@ -46,6 +46,8 @@ Open the project in Android Studio (Hedgehog or newer), let Gradle sync, and run
 
 To build from the command line, use JDK 17 and Gradle 8.9, the same versions CI uses. The project has no Gradle wrapper, so run `gradle assembleDebug` from the repository root. The APK is written to `app/build/outputs/apk/debug/`.
 
+To install the debug build on a connected device with USB debugging enabled, run `adb install -r app/build/outputs/apk/debug/app-debug.apk`.
+
 ## Permissions
 
 - `INTERNET` is required to route traffic through the focus VPN.
