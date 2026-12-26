@@ -187,7 +187,7 @@ private fun loadInternetApps(context: Context): List<InternetApp> {
             val applicationInfo = info.applicationInfo ?: return@mapNotNull null
             InternetApp(pm.getApplicationLabel(applicationInfo).toString(), info.packageName)
         }
-        .sortedBy { it.label.lowercase() }
+        .sortedWith(compareBy<InternetApp>(String.CASE_INSENSITIVE_ORDER) { it.label })
         .toList()
 }
 
